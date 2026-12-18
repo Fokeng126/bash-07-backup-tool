@@ -28,11 +28,24 @@ die() {
 
 # ---- main logic -------------------------------------------------
 main() {
-    # if the first thing typed is -h, show help and stop
-    if [[ "$1" == "-h" ]]; then
-        usage
-        exit 0
-    fi
+    # read the options one by one
+    while getopts "d:k:h" opt; do
+        case "$opt" in
+            d) DEST="$OPTARG" ;;       # where to save
+            k) KEEP="$OPTARG" ;;       # how many to keep
+            h) usage; exit 0 ;;        # help
+            *) usage >&2; exit 2 ;;    # wrong option
+        esac
+    done
+
+    # remove the options, so $1 is now the folder
+    shift $((OPTIND - 1))
+    SOURCE="$1"
+
+    # print the values to check them
+    echo "SOURCE: $SOURCE"
+    echo "DEST: $DEST"
+    echo "KEEP: $KEEP"
 }
 
 main "$@"
