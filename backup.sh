@@ -108,10 +108,11 @@ main() {
     # get the source folder
     SOURCE="$1"
 
-    # checking if the user provided a source folder
+    # checking the display usage intruction
     if [[ -z "$SOURCE" ]]; then
-        echo "Error: SOURCE is required" >&2
-        exit 2
+      usage >&2
+      echo "Error: SOURCE is required" >&2
+      exit 2
     fi
 
     # checking if the source exists and is a directory
